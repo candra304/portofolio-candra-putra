@@ -8,3 +8,7 @@ pages_build_output_dir = "."
 # Nilai secret tidak pernah ditulis di repo.
 
 # Binding TRAFFIC + secret ADMIN_TOKEN terpasang 2026-12-24, deploy ulang agar aktif.
+
+[[kv_namespaces]]
+binding = "TRAFFIC"
+id = "4aa4d2ef3778439ebb3a9b496cc3eaa4"
