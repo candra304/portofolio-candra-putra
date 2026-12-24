@@ -6,3 +6,5 @@ pages_build_output_dir = "."
 # (Settings > Bindings > KV namespace, nama variabel: TRAFFIC)
 # dan secret ADMIN_TOKEN di Settings > Variables and secrets.
 # Nilai secret tidak pernah ditulis di repo.
+
+# Binding TRAFFIC + secret ADMIN_TOKEN terpasang 2026-12-24, deploy ulang agar aktif.
