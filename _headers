@@ -7,5 +7,14 @@
 /
   Content-Type: text/html; charset=utf-8
 
+/test
+  Content-Type: text/html; charset=utf-8
+
 /admin
+  Content-Type: text/html; charset=utf-8
   X-Robots-Tag: noindex, nofollow
+
+/beacon.js
+  ! Content-Type
+  Content-Type: application/javascript; charset=utf-8
+  Cache-Control: no-cache

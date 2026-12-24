@@ -25,6 +25,8 @@
   td:first-child{opacity:.65;width:46%}
   td:last-child{text-align:right;font-weight:600;word-break:break-word}
   .err{color:#ff7b72}
+  .grup{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.85;margin:16px 0 2px}
+  .grup:first-of-type{margin-top:4px}
 </style>
 </head>
 <body>
@@ -55,32 +57,124 @@ function waktuWib(iso) {
   } catch (e) { return iso; }
 }
 function baris(label, nilai) { return ada(nilai) ? '<tr><td>' + label + '</td><td>' + esc(nilai) + '</td></tr>' : ''; }
+function yaTidak(v) { return v === true ? 'Ya' : (v === false ? 'Tidak' : ''); }
+function byte(v) {
+  if (!ada(v)) return '';
+  if (v >= 1073741824) return '± ' + (v / 1073741824).toFixed(2) + ' GB';
+  if (v >= 1048576) return '± ' + (v / 1048576).toFixed(1) + ' MB';
+  return v + ' byte';
+}
+function menit(detik) { return ada(detik) ? '± ' + Math.round(detik / 60) + ' menit' : ''; }
+function daftarBrands(list) {
+  return (list || []).map(function (b) { return b.brand + (b.version ? ' ' + b.version : ''); }).join(', ');
+}
 function kartu(v) {
   var lokasi = [v.kota, v.wilayah, v.country].filter(Boolean).join(', ');
   var html = '<div class="card"><div class="ip">' + esc(v.ip || '-') + '</div>';
-  html += '<div class="lok">' + esc(waktuWib(v.t)) + (lokasi ? ' · ' + esc(lokasi) : '') + (v.isp ? ' · ' + esc(v.isp) : '') + '</div><table>';
-  html += baris('IP publik', v.ip);
-  html += baris('IPv4', v.ipv4);
-  html += baris('IPv6', v.ipv6 || (v.ip ? 'Tidak terdeteksi' : ''));
-  html += baris('Lokasi IP (perkiraan)', lokasi);
-  html += baris('ISP / Provider', v.isp);
-  html += baris('ASN', v.asn);
-  html += baris('Jenis device', v.device);
-  html += baris('Sistem operasi', v.os);
-  html += baris('Browser', v.browser);
-  html += baris('Resolusi layar', v.layar ? v.layar.replace('x', ' × ') + ' px' : '');
-  html += baris('Ukuran jendela', v.jendela ? v.jendela.replace('x', ' × ') + ' px' : '');
-  html += baris('Kerapatan piksel', ada(v.dpr) ? v.dpr + '×' : '');
-  html += baris('Orientasi', v.orientasi);
-  html += baris('Inti CPU', ada(v.intiCpu) ? v.intiCpu + ' core' : '');
-  html += baris('RAM (perkiraan)', ada(v.ram) ? '± ' + v.ram + ' GB' : '');
-  html += baris('Layar sentuh', ada(v.sentuh) ? (v.sentuh > 0 ? 'Ya (' + v.sentuh + ' titik)' : 'Tidak') : '');
-  html += baris('Koneksi (browser)', v.koneksi ? v.koneksi.tipe + (ada(v.koneksi.mbps) ? ' · ±' + v.koneksi.mbps + ' Mbps' : '') : '');
-  html += baris('Baterai', v.baterai ? v.baterai.persen + '%' + (v.baterai.mengisi ? ' (mengisi)' : '') : '');
-  html += baris('Bahasa', v.bahasa);
-  html += baris('Zona waktu', v.zonaWaktu);
-  html += baris('Halaman', v.path);
-  html += '</table></div>';
+  html += '<div class="lok">' + esc(waktuWib(v.t)) + (lokasi ? ' · ' + esc(lokasi) : '') + (v.isp ? ' · ' + esc(v.isp) : '') + '</div>';
+  function grup(judul, barisHtml) { return barisHtml ? '<div class="grup">' + judul + '</div><table>' + barisHtml + '</table>' : ''; }
+  var b = '';
+  b += baris('IP publik', v.ip);
+  b += baris('IPv4', v.ipv4);
+  b += baris('IPv6', v.ipv6 || (v.ip ? 'Tidak terdeteksi' : ''));
+  b += baris('Lokasi IP (perkiraan)', lokasi);
+  b += baris('Kode wilayah', v.kodeWilayah);
+  b += baris('Benua', v.benua);
+  b += baris('Kode pos (perkiraan)', v.kodePos);
+  b += baris('Metro code', v.metroCode);
+  if (v.latIp && v.longIp) {
+    b += '<tr><td>Titik koordinat (perkiraan IP)</td><td>' + esc(v.latIp) + ', ' + esc(v.longIp) +
+      '<br><a href="https://www.google.com/maps?q=' + encodeURIComponent(v.latIp + ',' + v.longIp) + '" target="_blank" rel="noopener">Buka di peta</a></td></tr>';
+  }
+  if (v.gps) {
+    b += baris('Izin GPS', v.gps.status);
+    if (ada(v.gps.lat) && ada(v.gps.long)) {
+      b += '<tr><td>Titik koordinat GPS</td><td>' + esc(v.gps.lat) + ', ' + esc(v.gps.long) +
+        '<br><a href="https://www.google.com/maps?q=' + encodeURIComponent(v.gps.lat + ',' + v.gps.long) + '" target="_blank" rel="noopener">Buka di peta</a></td></tr>';
+    }
+    b += baris('Akurasi GPS', ada(v.gps.akurasiMeter) ? '± ' + Math.round(v.gps.akurasiMeter) + ' meter' : '');
+    b += baris('Ketinggian GPS', ada(v.gps.ketinggian) ? Math.round(v.gps.ketinggian) + ' meter' : '');
+    b += baris('Arah GPS', ada(v.gps.arahDerajat) ? Math.round(v.gps.arahDerajat) + '°' : '');
+    b += baris('Kecepatan GPS', ada(v.gps.kecepatanMps) ? v.gps.kecepatanMps + ' m/detik' : '');
+    b += baris('Waktu GPS', v.gps.waktu ? waktuWib(v.gps.waktu) : '');
+  }
+  b += baris('ISP / Provider', v.isp);
+  b += baris('ASN', v.asn);
+  b += baris('Zona waktu (server)', v.zonaWaktuCf);
+  b += baris('Data center Cloudflare', v.colo);
+  b += baris('Protokol HTTP', v.protokolHttp);
+  b += baris('Versi TLS', v.versiTls);
+  b += baris('Cipher TLS', v.cipherTls);
+  html += grup('Jaringan & Lokasi', b);
+  b = '';
+  b += baris('Jenis device', v.device);
+  b += baris('Model device', v.model);
+  b += baris('Sistem operasi', v.os);
+  b += baris('OS dari user-agent', v.osUa && v.osUa !== v.os ? v.osUa : '');
+  b += baris('Platform', v.uaData && v.uaData.platform);
+  b += baris('Versi platform', v.uaData && v.uaData.platformVersion);
+  b += baris('Arsitektur', v.uaData && v.uaData.architecture);
+  b += baris('Bitness', v.uaData && v.uaData.bitness);
+  b += baris('WoW64', v.uaData ? yaTidak(v.uaData.wow64) : '');
+  b += baris('Mobile (client hints)', v.uaData ? yaTidak(v.uaData.mobile) : '');
+  b += baris('Platform navigator', v.platformNavigator);
+  b += baris('Inti CPU', ada(v.intiCpu) ? v.intiCpu + ' core' : '');
+  b += baris('RAM (perkiraan)', ada(v.ram) ? '± ' + v.ram + ' GB' : '');
+  b += baris('GPU vendor', v.gpuVendor);
+  b += baris('GPU renderer', v.gpuRenderer);
+  b += baris('Layar sentuh', ada(v.sentuh) ? (v.sentuh > 0 ? 'Ya (' + v.sentuh + ' titik)' : 'Tidak') : '');
+  html += grup('Device', b);
+  b = '';
+  b += baris('Browser', v.browser);
+  b += baris('Brands browser', v.uaData ? daftarBrands(v.uaData.fullVersionList && v.uaData.fullVersionList.length ? v.uaData.fullVersionList : v.uaData.brands) : '');
+  b += baris('Vendor browser', v.vendor);
+  b += baris('Bahasa utama', v.bahasa);
+  b += baris('Daftar bahasa', (v.daftarBahasa || []).join(', '));
+  b += baris('Bahasa (header)', v.bahasaHeader);
+  b += baris('Zona waktu', v.zonaWaktu);
+  b += baris('Offset UTC', ada(v.offsetUtcMenit) ? 'UTC' + (v.offsetUtcMenit >= 0 ? '+' : '-') + Math.floor(Math.abs(v.offsetUtcMenit) / 60) + ':' + String(Math.abs(v.offsetUtcMenit) % 60).padStart(2, '0') : '');
+  b += baris('Locale', v.locale && v.locale.locale);
+  b += baris('Kalender locale', v.locale && v.locale.kalender);
+  b += baris('Sistem angka locale', v.locale && v.locale.sistemAngka);
+  b += baris('Siklus jam locale', v.locale && v.locale.siklusJam);
+  b += baris('Cookie aktif', yaTidak(v.cookieAktif));
+  b += baris('PDF viewer aktif', yaTidak(v.pdfViewer));
+  b += baris('Java aktif', yaTidak(v.javaAktif));
+  b += baris('Service worker didukung', yaTidak(v.serviceWorker));
+  b += baris('Status online', yaTidak(v.online));
+  b += baris('User-agent lengkap', v.ua);
+  html += grup('Browser', b);
+  b = '';
+  b += baris('Resolusi layar', v.layar ? v.layar.replace('x', ' × ') + ' px' : '');
+  b += baris('Area layar tersedia', v.layarTersedia ? v.layarTersedia.replace('x', ' × ') + ' px' : '');
+  b += baris('Ukuran jendela', v.jendela ? v.jendela.replace('x', ' × ') + ' px' : '');
+  b += baris('Kerapatan piksel', ada(v.dpr) ? v.dpr + '×' : '');
+  b += baris('Orientasi', v.orientasi);
+  b += baris('Sudut orientasi', ada(v.sudutOrientasi) ? v.sudutOrientasi + '°' : '');
+  b += baris('Kedalaman warna', ada(v.kedalamanWarna) ? v.kedalamanWarna + ' bit' : '');
+  b += baris('Kedalaman piksel', ada(v.kedalamanPiksel) ? v.kedalamanPiksel + ' bit' : '');
+  b += baris('Pointer', v.pointer);
+  b += baris('Hover', v.hover);
+  b += baris('Tema sistem', v.tema);
+  b += baris('Kurangi gerak', yaTidak(v.kurangiGerak));
+  b += baris('Kontras pilihan', v.kontras);
+  html += grup('Layar', b);
+  b = '';
+  b += baris('Koneksi (browser)', v.koneksi ? v.koneksi.tipe + (ada(v.koneksi.mbps) ? ' · ±' + v.koneksi.mbps + ' Mbps' : '') : '');
+  b += baris('Jenis koneksi', v.koneksi && v.koneksi.jenis);
+  b += baris('RTT koneksi', v.koneksi && ada(v.koneksi.rttMs) ? '± ' + v.koneksi.rttMs + ' ms' : '');
+  b += baris('Hemat data', v.koneksi ? yaTidak(v.koneksi.hematData) : '');
+  b += baris('Baterai', v.baterai ? v.baterai.persen + '%' + (v.baterai.mengisi ? ' (mengisi)' : '') : '');
+  b += baris('Waktu sampai penuh', v.baterai ? menit(v.baterai.waktuIsiDetik) : '');
+  b += baris('Waktu sampai kosong', v.baterai ? menit(v.baterai.waktuKosongDetik) : '');
+  b += baris('Kuota penyimpanan browser', v.penyimpanan ? byte(v.penyimpanan.kuotaByte) : '');
+  b += baris('Penyimpanan browser terpakai', v.penyimpanan ? byte(v.penyimpanan.terpakaiByte) : '');
+  html += grup('Koneksi & Baterai', b);
+  b = '';
+  b += baris('Halaman', v.path);
+  b += baris('Asal halaman (referer)', v.referer);
+  html += grup('Lainnya', b);
+  html += '</div>';
   return html;
 }
 function tampilkan(token) {

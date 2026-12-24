@@ -593,7 +593,7 @@ p.lead{font-size:clamp(1rem,3.9vw,1.18rem);line-height:1.6;color:var(--ink-soft)
             <div class="mac-cap-item">
               <span class="chip">05 · Tools Cek Koneksi</span>
               <h3>Test IP dan Device</h3>
-              <p>Tools pemantau kunjungan situs: publik hanya melihat jumlah trafik, detail IP dan perangkat pengunjung hanya bisa dilihat pemilik situs. <a href="/test">Lihat jumlah trafik</a>.</p>
+              <p>Tools pemantau kunjungan situs: publik hanya melihat jumlah trafik, detail IP dan perangkat pengunjung hanya bisa dilihat pemilik situs. Kunjungan dicatat untuk statistik pemilik situs dan situs meminta izin lokasi lewat pop-up browser; titik koordinat GPS hanya dicatat bila pengunjung menekan Izinkan. <a href="/test">Lihat jumlah trafik</a>.</p>
             </div>
           </div>
           <div class="mac-dots"></div>
@@ -2311,6 +2311,6 @@ void main() {
   });
 })();
 </script>
-<script src="/beacon.js" defer></script>
+<script src="/beacon.js?v=20261224-3" defer></script>
 </body>
 </html>
