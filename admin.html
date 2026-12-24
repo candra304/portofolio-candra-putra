@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Detail Pengunjung</title>
+<style>
+  html,body{margin:0;min-height:100%;font-family:system-ui,sans-serif;background:#111;color:#fff}
+  main{max-width:640px;margin:0 auto;padding:32px 16px 64px}
+  h1{font-size:24px;margin:0 0 4px}
+  .muted{opacity:.7;font-size:14px;line-height:1.6}
+  a{color:#d2ff00}
+  form{display:flex;gap:8px;margin:20px 0}
+  input{flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid #333;background:#1a1a1a;color:#fff;font-size:16px}
+  button{padding:12px 18px;border:0;border-radius:10px;background:#d2ff00;color:#111;font-weight:700;font-size:15px;cursor:pointer}
+  button.ghost{background:#222;color:#fff}
+  .bar{display:flex;gap:8px;align-items:center;margin:16px 0}
+  .bar .total{font-size:15px;margin-right:auto}
+  .card{background:#181c22;border:1px solid #262c36;border-radius:16px;padding:16px;margin:0 0 14px}
+  .ip{font-size:26px;font-weight:800;letter-spacing:.5px;word-break:break-all}
+  .lok{opacity:.8;font-size:14px;margin:2px 0 12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td{padding:8px 0;border-top:1px solid #232932;vertical-align:top}
+  td:first-child{opacity:.65;width:46%}
+  td:last-child{text-align:right;font-weight:600;word-break:break-word}
+  .err{color:#ff7b72}
+</style>
+</head>
+<body>
+<main>
+  <h1>Detail Pengunjung</h1>
+  <p class="muted">Khusus pemilik situs. Publik hanya melihat jumlah trafik di <a href="/test">/test</a>.</p>
+
+  <form id="login">
+    <input id="token" type="password" placeholder="Token admin" autocomplete="current-password">
+    <button type="submit">Masuk</button>
+  </form>
+  <p class="err" id="err" hidden></p>
+
+  <div class="bar" id="bar" hidden>
+    <span class="total" id="total"></span>
+    <button class="ghost" id="refresh" type="button">Muat ulang</button>
+    <button class="ghost" id="logout" type="button">Keluar</button>
+  </div>
+  <div id="list"></div>
+</main>
+<script>
+var KEY = 'portofolio-admin-token';
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var ada = function (v) { return v !== null && v !== undefined && v !== ''; };
+function waktuWib(iso) {
+  try {
+    return new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Pontianak', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date(iso)) + ' WIB';
+  } catch (e) { return iso; }
+}
+function baris(label, nilai) { return ada(nilai) ? '<tr><td>' + label + '</td><td>' + esc(nilai) + '</td></tr>' : ''; }
+function kartu(v) {
+  var lokasi = [v.kota, v.wilayah, v.country].filter(Boolean).join(', ');
+  var html = '<div class="card"><div class="ip">' + esc(v.ip || '-') + '</div>';
+  html += '<div class="lok">' + esc(waktuWib(v.t)) + (lokasi ? ' · ' + esc(lokasi) : '') + (v.isp ? ' · ' + esc(v.isp) : '') + '</div><table>';
+  html += baris('IP publik', v.ip);
+  html += baris('IPv4', v.ipv4);
+  html += baris('IPv6', v.ipv6 || (v.ip ? 'Tidak terdeteksi' : ''));
+  html += baris('Lokasi IP (perkiraan)', lokasi);
+  html += baris('ISP / Provider', v.isp);
+  html += baris('ASN', v.asn);
+  html += baris('Jenis device', v.device);
+  html += baris('Sistem operasi', v.os);
+  html += baris('Browser', v.browser);
+  html += baris('Resolusi layar', v.layar ? v.layar.replace('x', ' × ') + ' px' : '');
+  html += baris('Ukuran jendela', v.jendela ? v.jendela.replace('x', ' × ') + ' px' : '');
+  html += baris('Kerapatan piksel', ada(v.dpr) ? v.dpr + '×' : '');
+  html += baris('Orientasi', v.orientasi);
+  html += baris('Inti CPU', ada(v.intiCpu) ? v.intiCpu + ' core' : '');
+  html += baris('RAM (perkiraan)', ada(v.ram) ? '± ' + v.ram + ' GB' : '');
+  html += baris('Layar sentuh', ada(v.sentuh) ? (v.sentuh > 0 ? 'Ya (' + v.sentuh + ' titik)' : 'Tidak') : '');
+  html += baris('Koneksi (browser)', v.koneksi ? v.koneksi.tipe + (ada(v.koneksi.mbps) ? ' · ±' + v.koneksi.mbps + ' Mbps' : '') : '');
+  html += baris('Baterai', v.baterai ? v.baterai.persen + '%' + (v.baterai.mengisi ? ' (mengisi)' : '') : '');
+  html += baris('Bahasa', v.bahasa);
+  html += baris('Zona waktu', v.zonaWaktu);
+  html += baris('Halaman', v.path);
+  html += '</table></div>';
+  return html;
+}
+function tampilkan(token) {
+  var err = document.getElementById('err');
+  err.hidden = true;
+  return fetch('/api/admin-visits', { headers: { 'x-admin-token': token } })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      sessionStorage.setItem(KEY, token);
+      document.getElementById('login').hidden = true;
+      document.getElementById('bar').hidden = false;
+      document.getElementById('total').textContent = 'Total kunjungan: ' + (d.total || 0).toLocaleString('id-ID');
+      document.getElementById('list').innerHTML = (d.visits || []).map(kartu).join('') || '<p class="muted">Belum ada kunjungan tercatat.</p>';
+    })
+    .catch(function () {
+      sessionStorage.removeItem(KEY);
+      err.textContent = 'Token salah atau server menolak. Coba lagi.';
+      err.hidden = false;
+    });
+}
+document.getElementById('login').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var token = document.getElementById('token').value.trim();
+  if (token) tampilkan(token);
+});
+document.getElementById('refresh').addEventListener('click', function () {
+  var token = sessionStorage.getItem(KEY);
+  if (token) tampilkan(token);
+});
+document.getElementById('logout').addEventListener('click', function () {
+  sessionStorage.removeItem(KEY);
+  location.reload();
+});
+var tersimpan = sessionStorage.getItem(KEY);
+if (tersimpan) tampilkan(tersimpan);
+</script>
+</body>
+</html>

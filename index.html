@@ -2311,8 +2311,6 @@ void main() {
   });
 })();
 </script>
-<script>
-fetch('/api/traffic',{method:'POST'}).then(r=>r.json()).then(d=>{document.querySelectorAll('[data-traffic-count]').forEach(e=>e.textContent=(d.total??0).toLocaleString('id-ID'))}).catch(()=>{document.querySelectorAll('[data-traffic-count]').forEach(e=>e.textContent='-')});
-</script>
+<script src="/beacon.js" defer></script>
 </body>
 </html>
