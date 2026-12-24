@@ -1,0 +1,8 @@
+name = "portofolio-candra-putra"
+compatibility_date = "2026-12-24"
+pages_build_output_dir = "."
+
+# Binding KV wajib dibuat + dihubungkan di dashboard Cloudflare Pages
+# (Settings > Bindings > KV namespace, nama variabel: TRAFFIC)
+# dan secret ADMIN_TOKEN di Settings > Variables and secrets.
+# Nilai secret tidak pernah ditulis di repo.
