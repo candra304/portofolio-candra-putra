@@ -89,16 +89,18 @@
     ]);
   }
   var tugas = [];
-  // Baterai
+  // Baterai: status selalu dikirim jujur, tidak kosong diam-diam.
+  d.baterai = { status: 'tidak tersedia' };
   if (n.getBattery) {
     tugas.push(denganBatas(n.getBattery().then(function (b) {
       d.baterai = {
+        status: 'tersedia',
         persen: Math.round(b.level * 100),
         mengisi: !!b.charging,
         waktuIsiDetik: isFinite(b.chargingTime) ? b.chargingTime : null,
         waktuKosongDetik: isFinite(b.dischargingTime) ? b.dischargingTime : null
       };
-    }), 800));
+    }).catch(function () { d.baterai = { status: 'tidak tersedia' }; }), 800));
   }
   // User-Agent Client Hints entropi tinggi (model, versi platform asli, arsitektur).
   if (n.userAgentData) {

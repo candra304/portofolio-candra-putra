@@ -45,6 +45,7 @@ const brands = (v) =>
   Array.isArray(v)
     ? v.slice(0, 8).map((b) => ({ brand: str(b && b.brand, 60), version: str(b && b.version, 40) })).filter((b) => b.brand)
     : [];
+const adaPersen = (b) => typeof b.persen === 'number' && isFinite(b.persen);
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 
 export async function onRequestPost({ request, env }) {
@@ -171,8 +172,9 @@ export async function onRequestPost({ request, env }) {
       jenis: str(koneksi.jenis, 30),
     } : null,
     baterai: d.baterai ? {
+      status: str(baterai.status, 30) || (adaPersen(baterai) ? 'tersedia' : 'tidak tersedia'),
       persen: num(baterai.persen, 100),
-      mengisi: !!baterai.mengisi,
+      mengisi: bool(baterai.mengisi),
       waktuIsiDetik: num(baterai.waktuIsiDetik, 10000000),
       waktuKosongDetik: num(baterai.waktuKosongDetik, 10000000),
     } : null,

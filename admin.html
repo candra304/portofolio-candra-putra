@@ -164,9 +164,10 @@ function kartu(v) {
   b += baris('Jenis koneksi', v.koneksi && v.koneksi.jenis);
   b += baris('RTT koneksi', v.koneksi && ada(v.koneksi.rttMs) ? '± ' + v.koneksi.rttMs + ' ms' : '');
   b += baris('Hemat data', v.koneksi ? yaTidak(v.koneksi.hematData) : '');
-  b += baris('Baterai', v.baterai ? v.baterai.persen + '%' + (v.baterai.mengisi ? ' (mengisi)' : '') : '');
-  b += baris('Waktu sampai penuh', v.baterai ? menit(v.baterai.waktuIsiDetik) : '');
-  b += baris('Waktu sampai kosong', v.baterai ? menit(v.baterai.waktuKosongDetik) : '');
+  var batAda = v.baterai && v.baterai.status !== 'tidak tersedia' && ada(v.baterai.persen);
+  b += baris('Baterai', batAda ? v.baterai.persen + '%' + (v.baterai.mengisi === true ? ' (mengisi)' : (v.baterai.mengisi === false ? ' (tidak mengisi)' : '')) : 'Tidak tersedia di browser ini');
+  b += baris('Waktu sampai penuh', batAda ? (menit(v.baterai.waktuIsiDetik) || 'Tidak disediakan browser') : 'Tidak tersedia di browser ini');
+  b += baris('Waktu sampai kosong', batAda ? (menit(v.baterai.waktuKosongDetik) || 'Tidak disediakan browser') : 'Tidak tersedia di browser ini');
   b += baris('Kuota penyimpanan browser', v.penyimpanan ? byte(v.penyimpanan.kuotaByte) : '');
   b += baris('Penyimpanan browser terpakai', v.penyimpanan ? byte(v.penyimpanan.terpakaiByte) : '');
   html += grup('Koneksi & Baterai', b);
