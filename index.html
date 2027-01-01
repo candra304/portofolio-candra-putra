@@ -395,11 +395,7 @@ p.lead{font-size:clamp(1rem,3.9vw,1.18rem);line-height:1.6;color:var(--ink-soft)
 .macstrip{position:relative;margin-top:10px}
 .macstrip .mac-stage{height:320px;min-height:320px}
 .macstrip .mac-win{width:min(80%,330px)}
-.mac-price-body{padding:18px 20px 20px;background:rgba(255,255,255,.05)}
-.mac-price-body .rp{font-size:1.7rem;font-weight:800;color:var(--accent);margin:0 0 8px}
-.mac-price-body ul{margin:0;padding-left:18px;color:var(--ink-soft);line-height:1.65;font-size:.95rem}
 .mac-win.featured{border-color:var(--accent);box-shadow:0 30px 60px rgba(0,0,0,.65),0 0 26px rgba(180,255,43,.22),inset 0 1px 0 rgba(255,255,255,.14)}
-.mac-win.featured .mac-price-body{background:rgba(180,255,43,.10)}
 .type-caret::after{
   content:"";display:inline-block;width:3px;height:.92em;margin-left:4px;
   background:var(--accent);vertical-align:-.08em;border-radius:2px;
@@ -407,29 +403,6 @@ p.lead{font-size:clamp(1rem,3.9vw,1.18rem);line-height:1.6;color:var(--ink-soft)
   animation:caretBlink .8s steps(1) infinite;
 }
 @keyframes caretBlink{50%{opacity:0}}
-
-/* ===== KALKULATOR BANDING HARGA ===== */
-.calc{margin-top:24px;border-top:1px solid var(--line);padding-top:22px}
-.calc-typed{min-height:1.7em;font-size:1.02rem;line-height:1.6;color:var(--ink-soft);margin:0 0 14px}
-.calc-grid{display:grid;gap:12px}
-@media (min-width:820px){.calc-grid{grid-template-columns:1fr 1fr}}
-.calc-field{display:grid;gap:6px;font-weight:700;font-size:.94rem;text-align:left}
-.calc-field select{
-  width:100%;min-height:52px;padding:12px 14px;border-radius:12px;
-  background:rgba(0,0,0,.55);color:var(--ink);border:1px solid var(--line);
-  font:inherit;font-weight:700;
-}
-.calc-out{display:grid;gap:10px;margin-top:16px}
-.calc-row{
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:13px 16px;border-radius:14px;
-  background:rgba(255,255,255,.06);border:1px solid var(--line);
-}
-.calc-row span{color:var(--ink-soft);font-size:.94rem;line-height:1.45}
-.calc-row strong{font-size:1.06rem;white-space:nowrap}
-.calc-row.save{background:rgba(180,255,43,.13);border-color:var(--accent)}
-.calc-row.save strong{color:var(--accent);font-size:1.2rem}
-.calc .btnrow{margin-top:16px}
 
 .contact-list{display:grid;gap:10px;margin-top:8px}
 .contact-row{display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);text-decoration:none}
@@ -444,7 +417,6 @@ p.lead{font-size:clamp(1rem,3.9vw,1.18rem);line-height:1.6;color:var(--ink-soft)
   .mac-stage{height:min(68dvh,580px);min-height:455px}
   .macstrip .mac-stage{height:310px;min-height:310px}
   .mac-orb{width:48px;height:48px}
-  .calc-row strong{white-space:normal;text-align:right}
 }
 @media (prefers-reduced-motion: reduce){
   .topnav-panel{animation:none}
@@ -478,7 +450,6 @@ p.lead{font-size:clamp(1rem,3.9vw,1.18rem);line-height:1.6;color:var(--ink-soft)
       <span class="nav-hint" aria-hidden="true">MENU</span>
       <button type="button" class="topnav-item" data-target="beranda" aria-current="true">Beranda</button>
       <button type="button" class="topnav-item" data-target="galeri" aria-current="false">Proyek</button>
-      <button type="button" class="topnav-item" data-target="harga" aria-current="false">Harga</button>
       <button type="button" class="topnav-item" data-target="kontak" aria-current="false">Kontak</button>
     </div>
   </nav>
@@ -525,7 +496,6 @@ p.lead{font-size:clamp(1rem,3.9vw,1.18rem);line-height:1.6;color:var(--ink-soft)
           <p class="lead">Saya membuat website sekolah dengan formulir PPDB online, toko online, dan profil usaha. Lihat contohnya di halaman Proyek.</p>
           <div class="btnrow">
             <a class="btn solid" href="#galeri" data-goto="galeri">Lihat Proyek</a>
-            <a class="btn ghost" href="#harga" data-goto="harga">Lihat Harga</a>
           </div>
         </div>
       </div>
@@ -583,7 +553,7 @@ p.lead{font-size:clamp(1rem,3.9vw,1.18rem);line-height:1.6;color:var(--ink-soft)
             <div class="mac-cap-item">
               <span class="chip">03 · Simulator Trading</span>
               <h3>Prop Simulator</h3>
-              <p>Simulator untuk menguji strategi trading di prop firm, yaitu perusahaan yang mendanai trader: harga simulasi yang bergerak langsung, kalkulator ukuran lot, tombol Beli dan Jual bergaya platform MT5, serta riwayat dan kalender transaksi.</p>
+              <p>Simulator untuk menguji strategi trading di prop firm, yaitu perusahaan yang mendanai trader: grafik simulasi yang bergerak langsung, penghitung ukuran lot, tombol Beli dan Jual bergaya platform MT5, serta riwayat dan kalender transaksi.</p>
             </div>
             <div class="mac-cap-item">
               <span class="chip">04 · Katalog Tools Web</span>
@@ -601,104 +571,13 @@ p.lead{font-size:clamp(1rem,3.9vw,1.18rem);line-height:1.6;color:var(--ink-soft)
       </div>
     </section>
 
-    <!-- HARGA -->
-    <section class="panel" data-panel="harga" aria-label="Harga">
-      <div class="wrap">
-        <div class="glass reveal">
-          <span class="kicker">Paket Pembuatan Website</span>
-          <h2 data-typewrite="Harga">Harga</h2>
-          <p class="lead">Harga berikut berlaku untuk pembuatan website seperti contoh di halaman Proyek. Hosting dan pengelolaan teknis saya tangani, sehingga website siap digunakan setelah selesai dibuat.</p>
-          <div class="macstrip" data-stack data-start="1">
-            <div class="mac-stage">
-              <div class="mac-edge l" aria-hidden="true"></div>
-              <div class="mac-edge r" aria-hidden="true"></div>
-              <article class="mac-win">
-                <div class="mac-bar" aria-hidden="true"><span class="mac-dot r"></span><span class="mac-dot y"></span><span class="mac-dot g"></span><span class="mac-title">Standar</span></div>
-                <div class="mac-price-body">
-                  <div class="rp">Rp499.000</div>
-                  <ul>
-                    <li>Website profil atau halaman promosi</li>
-                    <li>Tampilan optimal di ponsel dan desktop</li>
-                    <li>Informasi usaha, kontak, dan alamat</li>
-                  </ul>
-                </div>
-              </article>
-              <article class="mac-win featured">
-                <div class="mac-bar" aria-hidden="true"><span class="mac-dot r"></span><span class="mac-dot y"></span><span class="mac-dot g"></span><span class="mac-title">Profesional</span></div>
-                <div class="mac-price-body">
-                  <div class="rp">Rp699.000</div>
-                  <ul>
-                    <li>Website profil dengan halaman tambahan</li>
-                    <li>Galeri foto produk atau layanan</li>
-                    <li>Katalog produk atau layanan</li>
-                    <li>Tampilan optimal di ponsel dan desktop</li>
-                  </ul>
-                </div>
-              </article>
-              <article class="mac-win">
-                <div class="mac-bar" aria-hidden="true"><span class="mac-dot r"></span><span class="mac-dot y"></span><span class="mac-dot g"></span><span class="mac-title">Premium</span></div>
-                <div class="mac-price-body">
-                  <div class="rp">Rp999.000</div>
-                  <ul>
-                    <li>Website profil dengan halaman tambahan</li>
-                    <li>Galeri dan katalog produk atau layanan</li>
-                    <li>Keranjang belanja dan proses pemesanan untuk toko online</li>
-                    <li>Animasi dan gerak interaktif seperti halaman ini</li>
-                    <li>Tampilan optimal di ponsel dan desktop</li>
-                  </ul>
-                </div>
-              </article>
-              <button type="button" class="mac-orb prev" aria-label="Paket sebelumnya">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-              </button>
-              <button type="button" class="mac-orb next" aria-label="Paket berikutnya">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-            <div class="mac-dots"></div>
-          </div>
-          <p class="note">Penyesuaian khusus di luar isi paket dikenakan tambahan 25%: Standar Rp623.750, Profesional Rp873.750, Premium Rp1.248.750.</p>
-
-          <!-- Kalkulator banding: hitung sendiri selisih harga di sini
-               dengan kisaran umum jasa pembuatan website di pasaran -->
-          <div class="calc">
-            <span class="kicker">Perbandingan Harga</span>
-            <h3>Hitung Sendiri Perbedaannya</h3>
-            <p class="calc-typed"><span id="calcTyped"></span></p>
-            <div class="calc-grid">
-              <label class="calc-field">Pilih paket
-                <select id="calcPaket">
-                  <option value="499000" selected>Standar, Rp499.000</option>
-                  <option value="699000">Profesional, Rp699.000</option>
-                  <option value="999000">Premium, Rp999.000</option>
-                </select>
-              </label>
-              <label class="calc-field">Penyesuaian khusus di luar paket
-                <select id="calcCustom">
-                  <option value="0" selected>Tidak perlu</option>
-                  <option value="1">Ya, +25%</option>
-                </select>
-              </label>
-            </div>
-            <div class="calc-out">
-              <div class="calc-row"><span>Harga paket di halaman ini</span><strong id="calcMine">Rp499.000</strong></div>
-              <div class="calc-row"><span>Jasa pembuatan website di pasaran, kisaran umum</span><strong>Rp2.000.000 - Rp4.000.000</strong></div>
-              <div class="calc-row save"><span>Perkiraan hemat Anda, dihitung dari harga terendah kisaran di atas</span><strong id="calcSave">Rp1.501.000</strong></div>
-            </div>
-            <p class="note">Kisaran Rp2.000.000–Rp4.000.000 adalah perkiraan umum biaya jasa pembuatan website profil di pasaran. Angka hemat di atas dihitung dari batas bawah kisaran tersebut, yaitu Rp2.000.000.</p>
-            <div class="btnrow"><a class="btn solid" href="#kontak" data-goto="kontak">Pesan Paket Ini</a></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- KONTAK -->
     <section class="panel" data-panel="kontak" aria-label="Kontak">
       <div class="wrap">
         <div class="glass reveal">
           <span class="kicker">Hubungi Saya</span>
           <h2 data-typewrite="Kontak">Kontak</h2>
-          <p class="lead">Setelah memilih paket, sampaikan kebutuhan website Anda melalui salah satu kontak berikut.</p>
+          <p class="lead">Sampaikan kebutuhan website Anda melalui salah satu kontak berikut.</p>
           <div class="contact-list">
             <a class="contact-row" href="https://github.com/candra304" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
@@ -741,7 +620,6 @@ p.lead{font-size:clamp(1rem,3.9vw,1.18rem);line-height:1.6;color:var(--ink-soft)
   var PANELS = {
     beranda: { giant:'BERANDA' },
     galeri:  { giant:'PROYEK' },
-    harga:   { giant:'HARGA' },
     kontak:  { giant:'KONTAK' }
   };
   var activeId = 'beranda';
@@ -804,7 +682,6 @@ p.lead{font-size:clamp(1rem,3.9vw,1.18rem);line-height:1.6;color:var(--ink-soft)
       if(isTarget){ replayPanelFx(p); }
     });
     if(id === 'beranda'){ startHeroSeq(); }
-    if(id === 'harga'){ startCalcTyper(); startHargaScroll(); }
     try{ history.replaceState(null, '', '#' + id); }catch(e){}
   }
   barBtns.forEach(function(b){ b.addEventListener('click', function(){ showPanel(b.getAttribute('data-target')); }); });
@@ -814,7 +691,7 @@ p.lead{font-size:clamp(1rem,3.9vw,1.18rem);line-height:1.6;color:var(--ink-soft)
 
   /* ============================================================
      STACK DARK macOS WINDOW + GLASSY CAROUSEL, dipakai Galeri
-     (4 jendela foto) dan Harga (3 jendela paket). Posisi tiap
+     (4 jendela foto). Posisi tiap
      jendela dihitung dari jarak sirkularnya ke jendela aktif.
      Navigasi: geser di panggung, orb kaca di tepi, titik penanda.
   ============================================================ */
@@ -897,55 +774,6 @@ p.lead{font-size:clamp(1rem,3.9vw,1.18rem);line-height:1.6;color:var(--ink-soft)
     layout();
   });
   window.addEventListener('resize', function(){ refreshStacks(); }, { passive:true });
-
-  /* ============================================================
-     SCROLL: TIDAK ADA AUTO-SCROLL YANG JALAN TERUS.
-     Semua panel murni scroll manual. Satu-satunya pengecualian:
-     panel Harga, SEKALI saja — saat pertama kali dibuka, isinya
-     bergeser naik sangat pelan dan halus sampai mentok di dasar
-     supaya paket dan kalkulator di bawah kelihatan, lalu
-     BERHENTI total dan tidak pernah bergerak sendiri lagi.
-     Sentuhan, geser, roda mouse, atau tombol apa pun
-     membatalkannya seketika; sesudah itu semua manual.
-  ============================================================ */
-  var hargaScrollRan = false;
-  var hargaScrollRaf = 0;
-  var hargaScrollOff = false;
-  function stopHargaScroll(){
-    hargaScrollOff = true;
-    if(hargaScrollRaf){ cancelAnimationFrame(hargaScrollRaf); hargaScrollRaf = 0; }
-  }
-  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function(evt){
-    window.addEventListener(evt, stopHargaScroll, { passive:true });
-  });
-  function startHargaScroll(){
-    if(hargaScrollRan || reduceMotion){ return; }
-    hargaScrollRan = true;
-    hargaScrollOff = false;
-    var panel = null;
-    for(var i = 0; i < panels.length; i++){
-      if(panels[i].getAttribute('data-panel') === 'harga'){ panel = panels[i]; break; }
-    }
-    if(!panel){ return; }
-    var begin = performance.now() + 1000;
-    var from = 0, max = 0, dur = 0;
-    function step(now){
-      hargaScrollRaf = 0;
-      if(hargaScrollOff || activeId !== 'harga'){ return; }
-      if(now < begin){ hargaScrollRaf = requestAnimationFrame(step); return; }
-      if(!dur){
-        max = panel.scrollHeight - panel.clientHeight;
-        if(max <= 4){ return; }
-        from = panel.scrollTop;
-        dur = Math.min(26000, Math.max(10000, (max - from) / 0.055));
-      }
-      var t = Math.min(1, (now - begin) / dur);
-      var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      panel.scrollTop = from + (max - from) * e;
-      if(t < 1){ hargaScrollRaf = requestAnimationFrame(step); }
-    }
-    hargaScrollRaf = requestAnimationFrame(step);
-  }
 
   var startHash = (location.hash || '').replace('#','');
   if(startHash && PANELS[startHash] && startHash !== 'beranda'){ showPanel(startHash); }
@@ -1368,57 +1196,6 @@ p.lead{font-size:clamp(1rem,3.9vw,1.18rem);line-height:1.6;color:var(--ink-soft)
     drawLanyard(A);
   })(performance.now());
   startHeroSeq();
-
-  /* ============================================================
-     KALKULATOR BANDING HARGA + TEKS MENGETIK SENDIRI
-     Harga di sini berasal dari paket yang tertulis di halaman.
-     Kisaran luar adalah perkiraan umum pasaran, diberi label
-     perkiraan di teks pendampingnya.
-  ============================================================ */
-  function fmtRp(n){ return 'Rp' + Math.round(n).toLocaleString('id-ID'); }
-  var calcPaket = document.getElementById('calcPaket');
-  var calcCustom = document.getElementById('calcCustom');
-  var calcMine = document.getElementById('calcMine');
-  var calcSave = document.getElementById('calcSave');
-  function calcUpdate(){
-    if(!calcPaket){ return; }
-    var base = parseInt(calcPaket.value, 10) || 0;
-    var mine = base * (calcCustom.value === '1' ? 1.25 : 1);
-    calcMine.textContent = fmtRp(mine);
-    calcSave.textContent = fmtRp(Math.max(0, 2000000 - mine));
-  }
-  if(calcPaket){ calcPaket.addEventListener('change', calcUpdate); calcCustom.addEventListener('change', calcUpdate); calcUpdate(); }
-
-  var calcTypedEl = document.getElementById('calcTyped');
-  var calcPhrases = [
-    'Website sekolah dengan formulir PPDB online, dan toko online dengan proses pemesanan.',
-    'Harga tercantum jelas sejak awal, tanpa biaya tambahan tersembunyi.',
-    'Contoh hasil pengerjaan tersedia di halaman Proyek.',
-    'Pilih paket yang sesuai, lalu hubungi saya melalui halaman Kontak.'
-  ];
-  var calcTyperStarted = false;
-  function startCalcTyper(){
-    if(calcTyperStarted || !calcTypedEl){ return; }
-    calcTyperStarted = true;
-    if(reduceMotion){ calcTypedEl.textContent = calcPhrases[0]; return; }
-    calcTypedEl.parentNode.classList.add('type-caret');
-    var pi = 0, ci = 0, del = false;
-    (function step(){
-      var phrase = calcPhrases[pi];
-      if(!del){
-        ci++;
-        calcTypedEl.textContent = phrase.slice(0, ci);
-        if(ci >= phrase.length){ del = true; setTimeout(step, 2100); return; }
-        setTimeout(step, 42);
-      } else {
-        ci--;
-        calcTypedEl.textContent = phrase.slice(0, ci);
-        if(ci <= 0){ del = false; pi = (pi + 1) % calcPhrases.length; setTimeout(step, 350); return; }
-        setTimeout(step, 18);
-      }
-    })();
-  }
-  if(startHash === 'harga'){ startCalcTyper(); }
 
   /* ============================================================
      KUNAI KURSOR: kunai kecil mengikuti jari seperti mouse.
